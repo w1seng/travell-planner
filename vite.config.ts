@@ -5,10 +5,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 // All public APIs used here send `Access-Control-Allow-Origin: *`, so no dev proxy is
 // required — the built app calls them directly from the browser.
-export default defineConfig({
-  // GitHub Pages serves the site from /<repo>/, so the deploy workflow sets BASE_PATH=/travell-planner/.
+export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves the site from /travell-planner/ (`vite build --mode pages`, see `npm run deploy`).
   // Locally (dev, preview, e2e) the app stays at the root.
-  base: process.env.BASE_PATH ?? '/',
+  base: mode === 'pages' ? '/travell-planner/' : '/',
   plugins: [react()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5173, strictPort: true },
@@ -22,4 +22,4 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     css: false,
   },
-});
+}));

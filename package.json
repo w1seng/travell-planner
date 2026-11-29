@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "screenshots": "playwright test e2e/screenshots.spec.ts"
+    "screenshots": "playwright test e2e/screenshots.spec.ts",
+    "build:pages": "tsc -b && vite build --mode pages",
+    "deploy": "npm run build:pages && gh-pages -d dist --nojekyll"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
@@ -44,6 +46,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "gh-pages": "^6.3.0",
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.34",
