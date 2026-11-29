@@ -6,6 +6,9 @@ import { fileURLToPath, URL } from 'node:url';
 // All public APIs used here send `Access-Control-Allow-Origin: *`, so no dev proxy is
 // required — the built app calls them directly from the browser.
 export default defineConfig({
+  // GitHub Pages serves the site from /<repo>/, so the deploy workflow sets BASE_PATH=/travell-planner/.
+  // Locally (dev, preview, e2e) the app stays at the root.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5173, strictPort: true },

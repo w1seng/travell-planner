@@ -22,7 +22,7 @@ export function Header({ compact }: { compact?: boolean }) {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <button onClick={goHome} className="flex items-center gap-2.5 rounded-xl font-semibold tracking-tight" aria-label={d.nav.newSearch}>
-          <img src="/favicon.svg" alt="" className="h-8 w-8" width={32} height={32} />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" width={32} height={32} />
           <span className="hidden text-[17px] sm:inline">{d.appName}</span>
         </button>
         <div className="flex items-center gap-1.5">
