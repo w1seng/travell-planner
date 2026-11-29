@@ -1,0 +1,157 @@
+@import '@fontsource-variable/inter';
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 247 247 249;
+    --surface: 255 255 255;
+    --ink: 17 17 26;
+    --muted: 100 102 120;
+    --line: 230 231 238;
+    color-scheme: light;
+  }
+  .dark {
+    --canvas: 11 11 16;
+    --surface: 21 21 29;
+    --ink: 238 238 245;
+    --muted: 150 152 170;
+    --line: 42 42 56;
+    color-scheme: dark;
+  }
+  html {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-h-screen;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-canvas;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-line/70 bg-surface shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition
+      focus:border-brand-400 focus:shadow-glow focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Leaflet tweaks for the minimalist look */
+.leaflet-container {
+  font-family: inherit;
+  background: rgb(var(--canvas));
+}
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgb(var(--surface) / 0.8) !important;
+  color: rgb(var(--muted)) !important;
+}
+.leaflet-control-attribution a {
+  color: rgb(var(--muted)) !important;
+}
+.leaflet-bar a {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border-color: rgb(var(--line)) !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.15);
+}
+.tiles-minimal {
+  filter: grayscale(1) contrast(0.92) brightness(1.06) opacity(0.9);
+}
+.tiles-minimal.tiles-dark {
+  filter: grayscale(1) invert(1) contrast(0.85) brightness(0.8);
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .print-full {
+    grid-template-columns: 1fr !important;
+  }
+  section {
+    break-inside: avoid-page;
+  }
+  /* Scroll-reveal animations leave off-screen content at opacity 0 — force it visible. */
+  section,
+  article,
+  [style*='opacity'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+  }
+  /* Loading spinners are essential feedback — keep them turning (slower), freeze everything else. */
+  *:not(.animate-spin),
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
+  }
+}
